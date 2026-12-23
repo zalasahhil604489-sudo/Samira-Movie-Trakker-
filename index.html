@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191f">
+  <meta name="description" content="A personal movie tracker powered by The Movie Database API.">
+  <title>The Film Shelf — Movie Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="editorial">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Film Shelf home">
+      <span class="brand-mark">▶</span>
+      <span>The Film Shelf<small>PERSONAL MOVIE TRACKER</small></span>
+    </a>
+    <nav aria-label="Collection views">
+      <button class="nav active" data-view="all" type="button">All films</button>
+      <button class="nav" data-view="watched" type="button">Watched</button>
+      <button class="nav" data-view="watchlist" type="button">To watch</button>
+      <button class="nav" data-view="favorites" type="button">Favorites</button>
+    </nav>
+    <div class="tools">
+      <button id="themeToggle" class="theme-btn" type="button" aria-pressed="false">☼ Light mode</button>
+      <button id="addOpen" class="primary" type="button">＋ Add movie</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="kicker">WELCOME TO YOUR PERSONAL MOVIE SPACE</p>
+        <h1>Make room for<br><em>your next favorite film.</em></h1>
+        <p class="intro-copy">Explore popular movies, find the stories you love, and build a collection worth coming back to.</p>
+      </div>
+      <div class="intro-stamp"><span>DISCOVER<br>SAVE<br>REWATCH</span><b>✦</b></div>
+    </section>
+
+    <section class="stats" aria-label="Collection statistics">
+      <article><span>Total films</span><strong id="totalCount">0</strong></article>
+      <article><span>Watched</span><strong id="watchedCount">0</strong></article>
+      <article><span>To watch</span><strong id="queueCount">0</strong></article>
+      <article><span>Favorites</span><strong id="favoriteCount">0</strong></article>
+    </section>
+
+    <section class="collection">
+      <div class="section-head">
+        <div><p class="kicker">THE COLLECTION</p><h2 id="viewTitle">Popular movies</h2></div>
+        <span id="resultCount">0 films</span>
+      </div>
+      <form id="searchForm" class="controls">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search for a movie…" aria-label="Search for a movie">
+        </label>
+        <button class="primary search-button" type="submit">Search movies</button>
+        <button class="secondary" id="popularButton" type="button">Popular movies</button>
+        <select id="filterSelect" aria-label="Filter collection">
+          <option value="all">Every status</option>
+          <option value="watched">Watched</option>
+          <option value="watchlist">To watch</option>
+          <option value="favorites">Favorites</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort movies">
+          <option value="added">Recently added</option>
+          <option value="title">Title A–Z</option>
+          <option value="rating">Highest rating</option>
+          <option value="year">Release year</option>
+        </select>
+      </form>
+      <p id="message" class="message" role="status">Add your TMDB API key at the top of script.js to load real movie data.</p>
+      <div id="movieGrid" class="movie-grid"></div>
+      <div id="emptyState" class="empty hidden">
+        <h3>No films found</h3>
+        <p>Try another search or add a movie to your collection.</p>
+        <button class="primary" id="emptyAdd" type="button">Add movie</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>The Film Shelf</span><span>Movie data provided by TMDB.</span></footer>
+
+  <dialog id="movieDialog">
+    <form id="movieForm">
+      <div class="dialog-head">
+        <div><p class="kicker">ADD TO YOUR COLLECTION</p><h2>Movie details</h2></div>
+        <button type="button" id="closeDialog" class="close" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <label>Movie title *<input name="title" required maxlength="120"></label>
+        <label>Release year<input name="year" type="number" min="1888" max="2100"></label>
+        <label>Release date<input name="date" type="date"></label>
+        <label>Genre<input name="genre" placeholder="Drama, comedy…"></label>
+        <label>Rating (out of 10)<input name="rating" type="number" min="0" max="10" step="0.1"></label>
+        <label>Runtime (minutes)<input name="runtime" type="number" min="1"></label>
+        <label class="wide">Actors / cast<input name="actors" placeholder="Lead actors and actresses"></label>
+        <label class="wide">Poster image URL<input name="poster" type="url" placeholder="https://…"></label>
+        <label class="wide">Movie / information link<input name="link" type="url" placeholder="IMDb, TMDB, official page…"></label>
+        <label class="wide">Your note<textarea name="review" rows="3" placeholder="What did you think?"></textarea></label>
+      </div>
+      <div class="form-actions">
+        <label class="check"><input name="watched" type="checkbox"> Mark as watched</label>
+        <button class="primary" type="submit">Save movie</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
